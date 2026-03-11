@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Media Crypto — Крипта в любой валюте</title>
+  <meta name="description" content="Media Crypto — выгодное пополнение, вывод и обмен криптовалюты, удобный P2P, техподдержка 24/7 и AirDrop в честь запуска телеграм-бота." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="company-logo.png" />
+  <style>
+    :root{
+      --bg:#040404;
+      --bg-soft:#0a0a0a;
+      --text:#f4f5f7;
+      --muted:#aeb4bd;
+      --line:rgba(255,255,255,.10);
+      --line-2:rgba(255,255,255,.16);
+      --glass:rgba(255,255,255,.06);
+      --glass-2:rgba(255,255,255,.04);
+      --accent:#dfff42;
+      --accent-2:#ffd94f;
+      --shadow:0 30px 80px rgba(0,0,0,.55);
+      --radius:28px;
+      --radius-2:22px;
+      --max:1160px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg, #040404 0%, #050505 52%, #040404 100%);
+      overflow-x:hidden;
+      position:relative;
+      min-height:100%;
+      isolation:isolate;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:-20%;
+      pointer-events:none;
+      z-index:-1;
+      background:
+        radial-gradient(1400px 900px at 18% 22%, rgba(210,255,70,.08), transparent 74%),
+        radial-gradient(1300px 860px at 82% 30%, rgba(255,217,79,.06), transparent 76%),
+        radial-gradient(1200px 780px at 50% 52%, rgba(223,255,66,.035), transparent 78%);
+      filter: blur(80px) saturate(110%);
+      opacity:.62;
+      transform: translateZ(0);
+    }
+
+    @keyframes neonShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(22px) saturate(135%);
+      -webkit-backdrop-filter:blur(22px) saturate(135%);
+    }
+
+    .topline{
+      position:fixed;
+      inset:0 0 auto 0;
+      z-index:1000;
+      background:rgba(7,7,7,.46);
+      border-bottom:1px solid rgba(255,255,255,.07);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+
+    .nav{
+      min-height:78px;
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:18px;
+      align-items:center;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand-logo{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      padding:4px;
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 16px 40px rgba(0,0,0,.28), 0 0 32px rgba(223,255,66,.10);
+      flex:0 0 auto;
+    }
+
+    .brand-text{line-height:1.05}
+    .brand-text strong{display:block;font-size:14px;letter-spacing:.9px}
+    .brand-text small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.55px;margin-top:4px}
+
+    .navlinks{
+      justify-self:center;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px;
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      overflow:auto hidden;
+      scrollbar-width:none;
+    }
+    .navlinks::-webkit-scrollbar{display:none}
+    .navlinks a{
+      padding:11px 14px;
+      border-radius:999px;
+      color:rgba(244,245,247,.82);
+      font-weight:750;
+      font-size:14px;
+      white-space:nowrap;
+      transition:.2s ease;
+    }
+    .navlinks a:hover,
+    .navlinks a.active{
+      color:#111;
+      background:linear-gradient(180deg, var(--accent), rgba(223,255,66,.86));
+      box-shadow:0 12px 30px rgba(223,255,66,.18);
+    }
+
+    .btn{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.055);
+      color:var(--text);
+      border-radius:999px;
+      padding:12px 18px;
+      font-weight:850;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      cursor:pointer;
+      transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow:0 14px 36px rgba(0,0,0,.22);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+    .btn:hover{
+      transform:translateY(-3px) scale(1.02);
+      border-color:rgba(255,255,255,.24);
+      box-shadow:0 20px 42px rgba(0,0,0,.26), 0 0 22px rgba(223,255,66,.18);
+    }
+
+    .newsCard,
+    .newsVisual,
+    .featuresWrap,
+    .stat,
+    .faqItem{
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .newsCard:hover,
+    .newsVisual:hover,
+    .featuresWrap:hover,
+    .stat:hover,
+    .faqItem:hover{
+      transform:translateY(-4px);
+      border-color:rgba(223,255,66,.22);
+      box-shadow:0 22px 56px rgba(0,0,0,.32), 0 0 26px rgba(223,255,66,.10);
+    }
+    .btn-accent{
+      color:#141414;
+      background:linear-gradient(180deg, var(--accent), var(--accent-2));
+      border-color:rgba(223,255,66,.30);
+      box-shadow:0 18px 40px rgba(223,255,66,.16);
+    }
+
+    .hamburger{
+      display:none;
+      width:46px;
+      height:46px;
+      padding:0;
+      border-radius:16px;
+    }
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after{
+      content:"";
+      display:block;
+      width:18px;
+      height:2px;
+      background:#eef0f2;
+      border-radius:99px;
+      margin:0 auto;
+      position:relative;
+    }
+    .hamburger span::before{position:absolute;top:-6px;left:0}
+    .hamburger span::after{position:absolute;top:6px;left:0}
+
+    .mobileMenu{display:none;padding:0 0 18px}
+    .mobileMenu.show{display:block}
+    .mobileMenu .mobileCard{border-radius:22px;padding:10px}
+    .mobileMenu a{display:block;padding:13px 14px;border-radius:16px;color:rgba(244,245,247,.86);font-weight:800}
+    .mobileMenu a:hover{background:rgba(255,255,255,.05)}
+
+    .spacer{height:78px}
+
+    .kicker,
+    .featuresKicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size:13px;
+      font-weight:900;
+      color:rgba(244,245,247,.85);
+      letter-spacing:.22px;
+    }
+    .slash,
+    .slashes{color:var(--accent);font-weight:1000}
+
+    .news{padding:64px 0 28px}
+    .newsHeader{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;padding:20px 0 8px}
+    .newsTitleWrap h1{margin:10px 0 0;font-size:clamp(32px, 4vw, 52px);line-height:1.04;letter-spacing:-.9px;max-width:850px}
+    .newsTitleWrap p{margin:14px 0 0;color:rgba(244,245,247,.72);line-height:1.8;max-width:760px;font-size:15px}
+
+    .newsCarousel{position:relative;margin-top:18px;border-radius:var(--radius);overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y}
+    .newsTrack{display:flex;transition:transform .35s ease;will-change:transform;transform:translateX(0)}
+    .newsTrack.no-anim{transition:none}
+    .newsSlide{min-width:100%;padding:22px;display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:center}
+    .newsCard,.newsVisual,.modalCard,.featuresWrap,.mobileMenu .mobileCard{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%)}
+    .newsCard{border-radius:var(--radius);padding:20px 20px 18px}
+    .newsMeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:rgba(244,245,247,.62);font-weight:800;font-size:12px}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11)}
+    .tag .dot{width:10px;height:10px;border-radius:99px;background:var(--accent);display:inline-block;box-shadow:0 0 16px rgba(223,255,66,.30)}
+    .newsHeadline{margin:14px 0 10px;font-size:clamp(24px, 2.5vw, 34px);line-height:1.1;letter-spacing:-.55px}
+    .newsText{margin:0;color:rgba(244,245,247,.74);line-height:1.8;font-size:14.8px}
+    .newsActions{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+
+    .newsVisual{height:340px;border-radius:var(--radius);overflow:hidden;position:relative;background:#090909}
+    .newsVisual img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .5s ease}
+    .newsVisual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.52)), radial-gradient(500px 260px at 22% 24%, rgba(223,255,66,.12), transparent 58%);pointer-events:none}
+    .newsSlide:hover .newsVisual img{transform:scale(1.07)}
+
+    .newsDots{display:flex;justify-content:center;gap:8px;padding:12px 0 16px}
+    .dotBtn{width:10px;height:10px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);cursor:pointer}
+    .dotBtn.active{background:var(--accent);border-color:rgba(223,255,66,.40);box-shadow:0 0 0 5px rgba(223,255,66,.12)}
+
+    .features{padding:56px 0 86px}
+    .featuresWrap{border-radius:30px;overflow:hidden;position:relative}
+    .featuresWrap::before{content:"";position:absolute;inset:0;background:radial-gradient(680px 320px at 20% 18%, rgba(223,255,66,.045), transparent 72%), radial-gradient(620px 320px at 80% 76%, rgba(255,217,79,.04), transparent 74%);pointer-events:none}
+    .featuresInner{padding:36px;display:grid;grid-template-columns:1.04fr .96fr;gap:26px;align-items:center;position:relative}
+    .featuresTitle{margin:12px 0 10px;font-size:clamp(32px, 3.4vw, 48px);line-height:1.05;letter-spacing:-.72px}
+    .featuresText{margin:0;color:rgba(244,245,247,.68);line-height:1.85;font-size:15px;max-width:680px}
+    .checkGrid{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+    .checkItem{display:flex;gap:12px;align-items:flex-start;color:rgba(244,245,247,.90);font-weight:760;line-height:1.38}
+    .checkIcon{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;background:rgba(223,255,66,.15);border:1px solid rgba(223,255,66,.22);box-shadow:0 10px 25px rgba(223,255,66,.08);flex:0 0 22px;margin-top:2px}
+    .checkIcon svg{width:14px;height:14px}
+    .featuresActions{margin-top:24px;display:flex;justify-content:flex-start}
+    .btn-cta{padding:18px 28px;font-size:14.5px}
+
+    .featureVisual{position:relative;min-height:370px;display:grid;place-items:center}
+    .featureHalo{position:absolute;width:min(520px, 86%);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle, rgba(223,255,66,.12) 0%, rgba(255,217,79,.05) 34%, transparent 72%);filter:blur(26px);animation:floatHalo 8s ease-in-out infinite}
+    .featureVisual img{position:relative;width:min(520px, 100%);filter:drop-shadow(0 40px 90px rgba(0,0,0,.68)) drop-shadow(0 0 70px rgba(223,255,66,.10))}
+    @keyframes floatHalo{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.04)}}
+
+    .stats{padding:70px 0 90px}
+    .statsHeader{text-align:center;max-width:980px;margin:0 auto}
+    .statsHeader .kicker{justify-content:center;margin-bottom:10px}
+    .statsTitle{margin:0;font-size:clamp(26px, 3.1vw, 44px);line-height:1.12;letter-spacing:-.6px}
+    .statsLead{margin:12px auto 0;color:rgba(244,245,247,.68);line-height:1.82;font-size:15px;max-width:930px}
+    .statsDivider{height:1px;background:rgba(255,255,255,.08);margin:28px auto 0;max-width:980px}
+    .statsGrid{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+    .stat{padding:18px 16px;border-radius:22px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08)}
+    .statTop{display:inline-flex;align-items:flex-start;gap:8px;justify-content:center}
+    .statValue{font-size:clamp(26px, 3vw, 36px);font-weight:900;letter-spacing:-.5px}
+    .statPlus{font-weight:1000;color:var(--accent);font-size:16px;line-height:1;transform:translateY(-6px)}
+    .statLabel{margin-top:6px;color:rgba(244,245,247,.58);font-size:12.5px;font-weight:700}
+
+    .faq{padding:78px 0 96px}
+    .faqHead{text-align:center;max-width:980px;margin:0 auto 26px}
+    .faqHead .kicker{justify-content:center;margin-bottom:10px}
+    .faqTitle{margin:0;font-size:clamp(26px, 3.1vw, 44px);line-height:1.15;letter-spacing:-.6px}
+    .faqList{max-width:980px;margin:0 auto;border-top:1px solid rgba(255,255,255,.10)}
+    .faqItem{border-bottom:1px solid rgba(255,255,255,.10)}
+    .faqBtn{width:100%;display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:center;padding:22px 18px;background:transparent;border:0;color:rgba(244,245,247,.92);cursor:pointer;text-align:left;font-weight:850;font-size:16px}
+    .faqIcon{width:28px;height:28px;display:grid;place-items:center;color:var(--accent);font-weight:1000;font-size:22px;line-height:1;opacity:.95}
+    .faqDash{display:none}.faqPlus{display:inline}
+    .faqPanel{max-height:0;overflow:hidden;transition:max-height .25s ease}
+    .faqInner{padding:0 18px 22px 60px;color:rgba(244,245,247,.66);line-height:1.85;font-size:14.5px}
+    .faqItem.open{position:relative}
+    .faqItem.open::after{content:"";position:absolute;inset:10px 0 10px 0;border:1px solid rgba(223,255,66,.55);border-radius:12px;pointer-events:none}
+    .faqItem.open .faqPlus{display:none}.faqItem.open .faqDash{display:inline}.faqItem.open .faqPanel{max-height:420px}
+
+    .modal{position:fixed;inset:0;display:none;place-items:center;z-index:2000;padding:20px}
+    .modal.open{display:grid}
+    .modalBackdrop{position:absolute;inset:0;background:rgba(0,0,0,.64);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .modalCard{position:relative;width:min(860px, 100%);border-radius:28px;overflow:hidden}
+    .modalTop{padding:18px 18px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .modalClose{width:44px;height:44px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(244,245,247,.9);cursor:pointer;font-weight:900;font-size:18px;line-height:1}
+    .modalBody{padding:8px 18px 18px;max-height:min(72vh,720px);overflow:auto}
+    .modalMeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:rgba(244,245,247,.62);font-weight:800;font-size:12px;margin-bottom:10px}
+    .modalTitle{margin:0 0 10px;font-size:clamp(22px, 2.6vw, 34px);line-height:1.12;letter-spacing:-.5px}
+    .modalText{margin:0;color:rgba(244,245,247,.78);line-height:1.85;font-size:15px;white-space:pre-line}
+
+    .footer{padding:56px 0 22px;border-top:1px solid rgba(255,255,255,.08);background:transparent}
+    .footerGrid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+    .footerBrand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}
+    .footerBrand .mark{width:12px;height:12px;border-radius:4px;background:var(--accent);box-shadow:0 0 0 5px rgba(223,255,66,.10);transform:rotate(45deg)}
+    .footerText{margin:14px 0 0;color:rgba(244,245,247,.62);line-height:1.85;max-width:560px;font-size:14.5px}
+    .footerRight{text-align:right;padding-top:4px}
+    .footerRightTitle{margin:0;font-size:18px;line-height:1.25;font-weight:900}
+    .footerRightEmail{display:inline-block;margin-top:12px;color:rgba(244,245,247,.55);font-weight:700}
+    .footerBottom{margin-top:46px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:rgba(244,245,247,.65);font-weight:700;font-size:13px}
+
+    @media (max-width: 980px){
+      .nav{grid-template-columns:auto 1fr auto}
+      .navlinks{display:none}
+      .navRight .desktopOnly{display:none}
+      .hamburger{display:inline-grid;place-items:center}
+      .newsSlide{grid-template-columns:1fr}
+      .newsVisual{height:270px}
+      .newsHeader{align-items:flex-start}
+      .featuresInner{grid-template-columns:1fr}
+      .featureVisual{min-height:280px}
+      .checkGrid{grid-template-columns:1fr}
+      .statsGrid{grid-template-columns:1fr;gap:10px}
+      .stat{padding-top:6px}
+      .footerGrid{grid-template-columns:1fr}
+      .footerRight{text-align:left}
+    }
+
+    @media (max-width: 640px){
+      .container{padding:0 14px}
+      .spacer{height:74px}
+      .topline .container{padding:0 12px}
+      .nav{min-height:74px;gap:10px}
+      .brand-text strong{font-size:12.5px}
+      .brand-text small{font-size:10px}
+      .brand-logo{width:42px;height:42px;border-radius:14px}
+      .news{padding-top:44px}
+      .newsSlide{padding:14px}
+      .newsCard{padding:16px}
+      .newsVisual{height:220px}
+      .featuresInner{padding:18px}
+      .faqBtn{padding:18px 12px}
+      .faqInner{padding:0 12px 18px 54px}
+      .btn{padding:11px 15px}
+      .btn-cta{width:100%}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *, *::before, *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#home" aria-label="Media Crypto">
+          <img class="brand-logo" src="company-logo.png" alt="Логотип Media Crypto">
+          <div class="brand-text">
+            <strong>MEDIA CRYPTO</strong>
+            <small>КРИПТА • P2P • ОБМЕН • 24/7</small>
+          </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Навигация по разделам">
+          <a class="active" href="#home">Главная</a>
+          <a href="#features">Услуги</a>
+          <a href="#stats">Преимущества</a>
+          <a href="#faq">FAQ</a>
+          <a href="#footer">Контакты</a>
+        </nav>
+
+        <div class="navRight" style="display:flex;align-items:center;gap:10px;justify-self:end;">
+          <a class="btn btn-accent desktopOnly" href="https://t.me/MediaCryptoBot" target="_blank">Открыть бот</a>
+          <button class="btn hamburger" id="menuToggle" type="button" aria-label="Открыть меню"><span></span></button>
+        </div>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu">
+        <div class="mobileCard">
+          <a href="#home">Главная</a>
+          <a href="#features">Услуги</a>
+          <a href="#stats">Преимущества</a>
+          <a href="#faq">FAQ</a>
+          <a href="#footer">Контакты</a>
+          <a href="https://t.me/MediaCryptoBot" target="_blank">Открыть бот</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer" aria-hidden="true"></div>
+
+  <section class="news" id="home">
+    <div class="container">
+      <div class="newsHeader">
+        <div class="newsTitleWrap">
+          <div class="featuresKicker"><span class="slashes">//</span> Новости Media Crypto</div>
+          <h1>Выгодно пополняйте, выводите и обменивайте криптовалюту по хорошим ценам</h1>
+          <p>Media Crypto — это удобный сервис для покупки, продажи, вывода и обмена криптовалюты. Мы предлагаем выгодные курсы, удобный P2P-формат, быстрые заявки и круглосуточную поддержку 24/7. В честь открытия телеграм-бота при поддержке Bybit &amp; Mexc, Media Crypto раздают AirDrop каждому, кто выполнит условия акции. С условиями акции можно ознакомиться в телеграм-боте</p>
+        </div>
+      </div>
+
+      <div class="newsCarousel glass" id="newsCarousel" aria-label="Лента новостей">
+        <div class="newsTrack" id="newsTrack">
+          <div class="newsSlide">
+            <div class="newsCard">
+              <div class="newsMeta">
+                <span class="tag"><span class="dot"></span> AirDrop</span>
+                <span>•</span>
+                <span>Последняя новость</span>
+              </div>
+              <div class="newsHeadline">В честь открытия телеграм-бота Media Crypto проходит AirDrop для участников акции</div>
+              <p class="newsText">При поддержке Bybit &amp; Mexc, Media Crypto раздают AirDrop каждому, кто выполнит условия акции. Все подробности и условия участия доступны в телеграм-боте</p>
+              <div class="newsActions">
+                <button class="btn btn-accent openNews" type="button"
+                  data-title="Пополнение и вывод криптовалюты по хорошим ценам"
+                  data-meta="AirDrop • Акция ограничена"
+                  data-full="В честь открытия телеграм-бота при поддержке Bybit &amp; Mexc, Media Crypto раздают AirDrop каждому, кто выполнит условия акции. Пользователи могут перейти в телеграм-бот, ознакомиться с актуальными правилами участия и посмотреть список необходимых действий
+
+Мы специально вынесли условия акции в телеграм-бот, чтобы участники всегда видели только актуальную информацию. Это удобно, быстро и позволяет сразу перейти к выполнению условий
+
+Если у вас возникают вопросы по участию, техподдержка Media Crypto работает 24/7 и поможет разобраться с любым этапом">Читать</button>
+              </div>
+            </div>
+            <div class="newsVisual"><img src="news1.jpg" alt="Выгодное пополнение и вывод криптовалюты"></div>
+          </div>
+
+          <div class="newsSlide">
+            <div class="newsCard">
+              <div class="newsMeta">
+                <span class="tag"><span class="dot"></span> News</span>
+                <span>•</span>
+                <span>Актуально</span>
+              </div>
+              <div class="newsHeadline">Почему в рынке всё меньше чистого трафика?</div>
+              <p class="newsText">С каждым месяцем в рынке арбитража становится всё больше грязного чёрного трафика</p>
+              <div class="newsActions">
+                <button class="btn btn-accent openNews" type="button"
+                  data-title="Почему в рынке всё меньше чистого трафика?"
+                  data-meta="News • Актуально"
+                  data-full="С каждым месяцем в рынке арбитража становится всё больше грязного чёрного трафика
+
+Изначально пару-тройку лет назад на P2P преобладали белые чистые объёмы трафика, которые постепенно уменьшались из-за роста гемблинг трафика с закрытых процессинговых платформ
+
+На текущий момент ситуация стала ещё хуже: гемблинговый трафик практически полностью сменился на трафик с даркмаркета, финансовых пирамид, колл-центров и других чёрных структур
+
+Сначала на рынке было тяжело нарваться на не белый трафик, затем стало тяжело нарваться на белый, но элементарно на трафик с закрытых платформ по обработке казино и нелегальных букмекерских контор. А сейчас на P2P тяжело найти не полностью чёрный трафик
+
+Такие изменения происходят из-за обычной конкуренции и отсутствия строгого регулирования. Белые Р2Р обмены происходили со спредом 2-3%, их заменил гемблинговый трафик со спредом 7-8%, который был заменён чёрным трафиком со спредом 12-15%">Читать</button>
+              </div>
+            </div>
+            <div class="newsVisual"><img src="news2.jpg" alt="AirDrop и телеграм-бот Media Crypto"></div>
+          </div>
+
+          <div class="newsSlide">
+            <div class="newsCard">
+              <div class="newsMeta">
+                <span class="tag"><span class="dot"></span> News</span>
+                <span>•</span>
+                <span>Актуально</span>
+              </div>
+              <div class="newsHeadline">Заведено 832 уголовных дела с ввода поправок в ст. 187 УК РФ</div>
+              <p class="newsText">5 июля 2025 года вступили в силу поправки в ст. 187 УК РФ</p>
+              <div class="newsActions">
+                <button class="btn btn-accent openNews" type="button"
+                  data-title="Заведено 832 уголовных дела с ввода поправок в ст. 187 УК РФ"
+                  data-meta="News • Актуально"
+                  data-full="5 июля 2025 года вступили в силу поправки в ст. 187 УК РФ, которые подразумевают уголовную ответственность для лиц (дропы и дроповоды), которых мошенники используют для обналичивания или перевода украденных денег
+
+Заместитель министра внутренних дел РФ Андрей Храпов на форуме «Кибербезопасность в финансах» сообщил, что правоохранительные органы с июля 2025 года возбудили 832 дела по ст. 187, согласно которым привлечено к уголовной ответственности 174 дроппера и 69 организаторов
+
+По словам Храпова, принятые меры привели к росту стоимости дропперского комплекта (наборы, состоящие из платёжных карт, симкарт и копий паспортов их владельцев) с 15 000-20 000₽ до 70 000-100 000₽
+
+Согласно статистике 69 организаторов привлечены к уголовной ответственности. Скорее всего, среди организаторов есть и обычные Р2Р-трейдеры, которые, несмотря на закон, продолжили работать на банковских картах 3-лиц и попали в чёрный треугольник">Читать</button>
+              </div>
+            </div>
+            <div class="newsVisual"><img src="news3.jpg" alt="P2P и обмен криптовалюты"></div>
+          </div>
+        </div>
+        <div class="newsDots" id="newsDots" aria-label="Переключение новостей"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="featuresWrap">
+        <div class="featuresInner">
+          <div>
+            <div class="featuresKicker"><span class="slashes">//</span> Услуги Media Crypto</div>
+            <h2 class="featuresTitle">Выгодное пополнение, быстрый вывод, удобный обмен криптовалюты и P2P-сделки в одном сервисе</h2>
+            <p class="featuresText">Media Crypto создан для клиентов, которым нужны хорошие цены, удобный формат работы и постоянная поддержка. У нас можно пополнять и выводить криптовалюту, пользоваться удобным обменом, работать через P2P и получать помощь от техподдержки 24/7. В честь запуска телеграм-бота также действует AirDrop, а ознакомиться с условиями акции можно прямо в боте.</p>
+
+            <div class="checkGrid">
+              <div class="checkItem">
+                <span class="checkIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="rgba(223,255,66,.95)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Выгодное пополнение и вывод криптовалюты по хорошим ценам
+              </div>
+              <div class="checkItem">
+                <span class="checkIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="rgba(223,255,66,.95)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Удобный и быстрый обмен криптовалюты для разных задач
+              </div>
+              <div class="checkItem">
+                <span class="checkIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="rgba(223,255,66,.95)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                P2P-направление с комфортным форматом сделок
+              </div>
+              <div class="checkItem">
+                <span class="checkIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="rgba(223,255,66,.95)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                AirDrop в честь открытия телеграм-бота при поддержке Bybit &amp; Mexc
+              </div>
+              <div class="checkItem">
+                <span class="checkIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="rgba(223,255,66,.95)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Ознакомление с условиями акции прямо в телеграм-боте
+              </div>
+              <div class="checkItem">
+                <span class="checkIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="rgba(223,255,66,.95)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Техподдержка 24/7 на связи в любое время
+              </div>
+            </div>
+
+            <div class="featuresActions">
+              <a class="btn btn-accent btn-cta" href="https://t.me/MediaCryptoBot" target="_blank">Открыть бот</a>
+            </div>
+          </div>
+
+          <div class="featureVisual" aria-hidden="true">
+            <div class="featureHalo"></div>
+            <img src="feature.png" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="statsHeader">
+        <div class="kicker"><span class="slash">//</span> Преимущества Media Crypto</div>
+        <h2 class="statsTitle">Удобный сервис для выгодной работы с криптовалютой, P2P и обменом</h2>
+        <p class="statsLead">Media Crypto помогает клиентам удобно пополнять баланс, выводить средства, обменивать криптовалюту и работать через P2P. Мы делаем упор на хорошие цены, понятный процесс сделки, круглосуточную поддержку и удобный телеграм-бот, где также доступны условия участия в AirDrop.</p>
+        <div class="statsDivider" aria-hidden="true"></div>
+      </div>
+
+      <div class="statsGrid" aria-label="Показатели">
+        <div class="stat">
+          <div class="statTop"><div class="statValue">24/7</div><div class="statPlus">+</div></div>
+          <div class="statLabel">Техподдержка и сопровождение клиентов</div>
+        </div>
+        <div class="stat">
+          <div class="statTop"><div class="statValue">P2P</div><div class="statPlus">+</div></div>
+          <div class="statLabel">Удобный формат покупки, продажи и обмена</div>
+        </div>
+        <div class="stat">
+          <div class="statTop"><div class="statValue">AirDrop</div><div class="statPlus">+</div></div>
+          <div class="statLabel">Акция в честь запуска телеграм-бота</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faqHead">
+        <div class="kicker"><span class="slash">//</span> Часто задаваемые вопросы</div>
+        <h2 class="faqTitle">Ответы по пополнению, выводу, обмену, P2P и AirDrop</h2>
+      </div>
+
+      <div class="faqList" role="list">
+        <div class="faqItem open">
+          <button class="faqBtn" type="button" aria-expanded="true">
+            <span class="faqIcon"><span class="faqDash">—</span><span class="faqPlus">+</span></span>
+            <span>Что такое Media Crypto?</span>
+          </button>
+          <div class="faqPanel">
+            <div class="faqInner">
+              Media Crypto — это сервис для выгодного пополнения, вывода и обмена криптовалюты. У нас также доступен удобный P2P-формат сделок и техподдержка 24/7.
+            </div>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqBtn" type="button" aria-expanded="false">
+            <span class="faqIcon"><span class="faqDash">—</span><span class="faqPlus">+</span></span>
+            <span>Чем удобен ваш обмен криптовалюты?</span>
+          </button>
+          <div class="faqPanel">
+            <div class="faqInner">
+              Обмен в Media Crypto сделан максимально удобно: понятная подача заявки, хорошие цены, быстрое сопровождение и комфортный формат работы для клиента.
+            </div>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqBtn" type="button" aria-expanded="false">
+            <span class="faqIcon"><span class="faqDash">—</span><span class="faqPlus">+</span></span>
+            <span>Есть ли у вас P2P?</span>
+          </button>
+          <div class="faqPanel">
+            <div class="faqInner">
+              Да, у Media Crypto есть P2P-направление. Оно подходит для клиентов, которым нужен удобный и гибкий формат покупки, продажи и обмена криптовалюты по хорошим условиям.
+            </div>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqBtn" type="button" aria-expanded="false">
+            <span class="faqIcon"><span class="faqDash">—</span><span class="faqPlus">+</span></span>
+            <span>Как узнать условия AirDrop?</span>
+          </button>
+          <div class="faqPanel">
+            <div class="faqInner">
+              В честь открытия телеграм-бота при поддержке Bybit &amp; Mexc, Media Crypto раздают AirDrop каждому, кто выполнит условия акции. Со всеми условиями можно ознакомиться прямо в телеграм-боте.
+            </div>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqBtn" type="button" aria-expanded="false">
+            <span class="faqIcon"><span class="faqDash">—</span><span class="faqPlus">+</span></span>
+            <span>Работает ли техподдержка постоянно?</span>
+          </button>
+          <div class="faqPanel">
+            <div class="faqInner">
+              Да, техподдержка Media Crypto работает 24/7. Вы можете обратиться по вопросам пополнения, вывода, обмена, P2P-сделок или участия в акции.
+            </div>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqBtn" type="button" aria-expanded="false">
+            <span class="faqIcon"><span class="faqDash">—</span><span class="faqPlus">+</span></span>
+            <span>Для кого подходит ваш сервис?</span>
+          </button>
+          <div class="faqPanel">
+            <div class="faqInner">
+              Media Crypto подходит тем, кто хочет удобно работать с криптовалютой, выгодно пополнять и выводить средства, пользоваться обменом и P2P, а также иметь поддержку на связи в любое время.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="newsModal" aria-hidden="true">
+    <div class="modalBackdrop" id="modalBackdrop"></div>
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalTop">
+        <div style="padding-top:4px"><div class="modalMeta" id="modalMeta"></div></div>
+        <button class="modalClose" id="modalClose" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modalBody">
+        <h2 class="modalTitle" id="modalTitle"></h2>
+        <p class="modalText" id="modalText"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footerGrid">
+        <div>
+          <div class="footerBrand" aria-label="Media Crypto"><span class="mark" aria-hidden="true"></span><span>MEDIA CRYPTO</span></div>
+          <p class="footerText">Сервис для выгодного пополнения, вывода и обмена криптовалюты, удобных P2P-сделок, участия в AirDrop и получения помощи от техподдержки 24/7.</p>
+        </div>
+        <div class="footerRight">
+          <p class="footerRightTitle">Выгодный обмен<br/>P2P и поддержка 24/7<br/><span style="color:rgba(244,245,247,.96)">Media Crypto</span></p>
+          <a class="footerRightEmail" href="mailto:support@media-crypto.io">support.media.crypto@proton.me</a>
+        </div>
+      </div>
+      <div class="footerBottom">© 2025 Media Crypto®. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script>
+    const track = document.getElementById('newsTrack');
+    const carousel = document.getElementById('newsCarousel');
+    const dotsWrap = document.getElementById('newsDots');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    let index = 0;
+    const total = track ? track.children.length : 0;
+
+    function setIndex(i){
+      if(!track || total === 0) return;
+      index = (i + total) % total;
+      track.classList.remove('no-anim');
+      track.style.transform = `translateX(${-index * 100}%)`;
+      if(dotsWrap){
+        [...dotsWrap.children].forEach((d, di)=> d.classList.toggle('active', di === index));
+      }
+    }
+
+    function buildDots(){
+      if(!dotsWrap || total === 0) return;
+      dotsWrap.innerHTML = '';
+      for(let i=0;i<total;i++){
+        const b = document.createElement('button');
+        b.className = 'dotBtn' + (i===0 ? ' active' : '');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Новость ${i+1}`);
+        b.addEventListener('click', ()=> setIndex(i));
+        dotsWrap.appendChild(b);
+      }
+    }
+
+    buildDots();
+    setIndex(0);
+
+    let auto = setInterval(()=> setIndex(index + 1), 30000);
+    function stopAuto(){ clearInterval(auto); }
+    function startAuto(){ auto = setInterval(()=> setIndex(index + 1), 30000); }
+
+    carousel?.addEventListener('mouseenter', stopAuto);
+    carousel?.addEventListener('mouseleave', startAuto);
+
+    let isDown = false;
+    let startX = 0;
+    let lastX = 0;
+
+    function getX(e){
+      if(e.touches && e.touches[0]) return e.touches[0].clientX;
+      return e.clientX;
+    }
+
+    function beginDrag(e){
+      if(!track || total === 0) return;
+      isDown = true;
+      startX = getX(e);
+      lastX = startX;
+      carousel?.classList.add('dragging');
+      track.classList.add('no-anim');
+      stopAuto();
+    }
+
+    function moveDrag(e){
+      if(!isDown || !track) return;
+      const x = getX(e);
+      const dx = x - startX;
+      lastX = x;
+      const w = carousel.getBoundingClientRect().width || 1;
+      const offsetPercent = (dx / w) * 100;
+      track.style.transform = `translateX(${(-index * 100) + offsetPercent}%)`;
+      if(e.cancelable) e.preventDefault();
+    }
+
+    function endDrag(){
+      if(!isDown || !track) return;
+      isDown = false;
+      carousel?.classList.remove('dragging');
+      track.classList.remove('no-anim');
+      const w = carousel.getBoundingClientRect().width || 1;
+      const dx = lastX - startX;
+      const threshold = Math.max(60, w * 0.12);
+      if(Math.abs(dx) > threshold){
+        if(dx < 0) setIndex(index + 1);
+        else setIndex(index - 1);
+      } else {
+        setIndex(index);
+      }
+      startAuto();
+    }
+
+    carousel?.addEventListener('mousedown', beginDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+    carousel?.addEventListener('touchstart', beginDrag, {passive:false});
+    carousel?.addEventListener('touchmove', moveDrag, {passive:false});
+    carousel?.addEventListener('touchend', endDrag, {passive:true});
+    carousel?.addEventListener('touchcancel', endDrag, {passive:true});
+
+    let wheelLock = false;
+    carousel?.addEventListener('wheel', (e)=>{
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+      if(Math.abs(dx) < 8) return;
+      e.preventDefault();
+      if(wheelLock) return;
+      wheelLock = true;
+      stopAuto();
+      if(dx > 0) setIndex(index + 1);
+      else setIndex(index - 1);
+      setTimeout(()=>{ wheelLock = false; startAuto(); }, 450);
+    }, {passive:false});
+
+    const modal = document.getElementById('newsModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalText = document.getElementById('modalText');
+    let lastFocused = null;
+
+    function openModal({title, meta, full}){
+      if(!modal) return;
+      lastFocused = document.activeElement;
+      modalTitle.textContent = title || '';
+      modalMeta.textContent = meta || '';
+      modalText.textContent = full || '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      modalClose?.focus();
+    }
+
+    function closeModal(){
+      if(!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if(lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    document.querySelectorAll('.openNews').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        e.preventDefault();
+        openModal({
+          title: btn.getAttribute('data-title') || '',
+          meta: btn.getAttribute('data-meta') || '',
+          full: btn.getAttribute('data-full') || ''
+        });
+      });
+    });
+
+    modalBackdrop?.addEventListener('click', closeModal);
+    modalClose?.addEventListener('click', closeModal);
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && modal?.classList.contains('open')) closeModal();
+    });
+
+    const faqItems = document.querySelectorAll('.faqItem');
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('.faqBtn');
+      if(!btn) return;
+      if(item.classList.contains('open')) btn.setAttribute('aria-expanded', 'true');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => {
+          i.classList.remove('open');
+          const b = i.querySelector('.faqBtn');
+          if(b) b.setAttribute('aria-expanded', 'false');
+        });
+        if(!isOpen){
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    function closeMobileMenu(){
+      mobileMenu?.classList.remove('show');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle?.addEventListener('click', ()=>{
+      mobileMenu?.classList.toggle('show');
+      const expanded = mobileMenu?.classList.contains('show') ? 'true' : 'false';
+      menuToggle.setAttribute('aria-expanded', expanded);
+    });
+
+    document.querySelectorAll('.mobileMenu a, .navlinks a').forEach(link=>{
+      link.addEventListener('click', closeMobileMenu);
+    });
+  </script>
+</body>
+</html>
